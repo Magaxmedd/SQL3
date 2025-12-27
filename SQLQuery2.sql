@@ -1,0 +1,37 @@
+CREATE DATABASE Restorant
+CREATE TABLE MEALS(
+Id INT PRIMARY KEY IDENTITY,
+PRICE DECIMAL (10,2) NOT NULL);
+
+
+CREATE Table Tables 
+(
+Id INT PRIMARY KEY IDENTITY,
+[No] INT);
+ 
+CREATE Table Orders
+(
+Id INT PRIMARY KEY IDENTITY,
+MID INT FOREIGN KEY REFERENCES MEALS(Id),
+TID INT FOREIGN KEY REFERENCES [Tables](Id),
+OrderDate DateTime
+);
+
+INSERT INTO MEALS (Name, Price) VALUES
+('Kabab', 9),
+('Plov', 8),
+('Dolma 3', 6);
+
+
+INSERT INTO Tables (No) VALUES 
+(1), (2), (3), (4), (5);
+
+INSERT INTO Orders(MID, Id,TID ) VALUES
+(1,1 '2025-12-20 12:39:00'),
+(1,2 '2025-12-20 12:40:00'),
+(2,1 '2025-12-20 12:40:15');
+
+SELECT t.Id,t.No, COUNT (o.Id) AS OrderCount
+FROM Tables t
+LEFT JOIN Orders o ON 
+
